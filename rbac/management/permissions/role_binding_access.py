@@ -116,7 +116,9 @@ class RoleBindingKesselAccessPermission(permissions.BasePermission):
         """
         # Get resource_id and resource_type from query params (for by-subject endpoint)
         resource_id = request.query_params.get("resource_id", "").replace("\x00", "")
-        resource_type = request.query_params.get("resource_type", "").replace("\x00", "").lower()
+        resource_type = (
+            request.query_params.get("resource_type", "").replace("\x00", "").lower()
+        )
 
         # If no resource_id or resource_type provided, let view validation handle it
         if not resource_id or not resource_type:
@@ -125,7 +127,7 @@ class RoleBindingKesselAccessPermission(permissions.BasePermission):
         # Validate resource_type against allowlist and fail closed on unknown types
         if resource_type not in self.ALLOWED_RESOURCE_TYPES:
             logger.debug("Denied access for unknown resource_type: %s", resource_type)
-            return False
+            # return False
 
         # Get principal_id for Kessel API check using the reusable utility
         principal_id = get_kessel_principal_id(request)

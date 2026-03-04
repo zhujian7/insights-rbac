@@ -1,0 +1,60 @@
+{
+    "*": [
+        {
+            "verb": "read"
+        },
+        {
+            "verb": "*"
+        }
+    ],
+    "hosts": [
+        {
+            "verb": "read"
+        },
+        {
+            "verb": "write"
+        },
+        {
+            "verb": "*"
+        }
+    ],
+    "groups": [
+        {
+            "verb": "read"
+        },
+        {
+            "verb": "write"
+        },
+        {
+            "verb": "*"
+        }
+    ],
+    "clusters": [
+        {
+            "verb": "create-clusterroles"
+        },
+        {
+            "verb": "create-namespaces"
+        },
+        {
+            "verb": "create-deployments"
+        },
+        {
+            "verb": "create-vms"
+        },
+        {
+            "verb": "*"
+        }
+    ],
+    "namespaces": [
+        {
+            "verb": "create-deployments"
+        },
+        {
+            "verb": "create-vms"
+        },
+        {
+            "verb": "*"
+        }
+    ]
+}

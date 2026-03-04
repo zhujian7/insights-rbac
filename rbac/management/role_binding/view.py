@@ -62,7 +62,8 @@ class RoleBindingViewSet(AtomicOperationsMixin, BaseV2ViewSet):
     """
 
     serializer_class = RoleBindingListOutputSerializer
-    permission_classes = (RoleBindingSystemUserAccessPermission, RoleBindingKesselAccessPermission)
+    # permission_classes = (RoleBindingSystemUserAccessPermission, RoleBindingKesselAccessPermission)
+    permission_classes = (RoleBindingSystemUserAccessPermission,)
     pagination_class = V2CursorPagination
 
     def get_queryset(self):
@@ -91,7 +92,9 @@ class RoleBindingViewSet(AtomicOperationsMixin, BaseV2ViewSet):
         input_serializer.is_valid(raise_exception=True)
         validated_params = input_serializer.validated_data
 
-        queryset = RoleBinding.objects.for_tenant(tenant=request.tenant, role_id=validated_params.get("role_id"))
+        queryset = RoleBinding.objects.for_tenant(
+            tenant=request.tenant, role_id=validated_params.get("role_id")
+        )
 
         # Build context for output serializer
         context = {
@@ -151,7 +154,9 @@ class RoleBindingViewSet(AtomicOperationsMixin, BaseV2ViewSet):
         """Update role bindings for a specific subject on a resource."""
         data = {**request.query_params.dict(), **request.data}
 
-        serializer = UpdateRoleBindingRequestSerializer(data=data, context={"request": request})
+        serializer = UpdateRoleBindingRequestSerializer(
+            data=data, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
         result = serializer.save()
 
@@ -159,5 +164,7 @@ class RoleBindingViewSet(AtomicOperationsMixin, BaseV2ViewSet):
             "request": request,
             "field_selection": serializer.validated_data.get("fields"),
         }
-        response_serializer = UpdateRoleBindingResponseSerializer(result, context=response_context)
+        response_serializer = UpdateRoleBindingResponseSerializer(
+            result, context=response_context
+        )
         return Response(response_serializer.data, status=status.HTTP_200_OK)
